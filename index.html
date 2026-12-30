@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rawabi Showroom — Rawabi Systems, Muscat</title>
+<meta name="description" content="CCTV, smart home, networking and security showroom in Muscat, Oman.">
+<style>:root{--brand:#0a7a5c;--ink:#14202b}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#f6f9fc}header{background:var(--brand);color:#fff;padding:18px 6%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.hero{padding:64px 6%;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:0 6% 46px}.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.08)}.price{color:var(--brand);font-weight:bold;font-size:20px}button{background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}footer{background:#fff;text-align:center;padding:26px}select{padding:10px;border-radius:8px}</style></head>
+<body><header><strong>Rawabi Systems — Showroom</strong><span>Muscat, Oman</span></header>
+<section class="hero"><h1>Security & Smart Systems, Installed Professionally</h1>
+<p>CCTV, smart home, networking, access control and POS/Odoo solutions.</p>
+<label>Category <select id="filter"><option value="all">All products</option></select></label></section>
+<section class="grid" id="products"></section>
+<footer>Visit our showroom in Muscat, Oman · Site survey · Installation · Maintenance<br>Rawabi Systems</footer>
+<script>
+const PRODUCTS=[
+{name:'ColorVu Camera 4MP',cat:'CCTV',price:18.5,desc:'Full-color night vision camera.'},
+{name:'NVR 16 Channel',cat:'CCTV',price:65,desc:'16-channel recorder with PoE.'},
+{name:'Smart Villa Package',cat:'Smart Home',price:450,desc:'Lighting, AC, curtains and scenes.'},
+{name:'Video Intercom',cat:'Access Control',price:55,desc:'Door station with mobile answering.'},
+{name:'Wi-Fi 6 Access Point',cat:'Networking',price:32,desc:'Fast whole-home/business Wi-Fi.'},
+{name:'POS + Odoo Setup',cat:'POS/Odoo',price:199,desc:'Cashier, inventory and accounting.'}];
+const filter=document.getElementById('filter'),grid=document.getElementById('products');
+[...new Set(PRODUCTS.map(p=>p.cat))].forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;filter.appendChild(o)});
+function render(){const f=filter.value;grid.innerHTML=PRODUCTS.filter(p=>f==='all'||p.cat===f).map(p=>`<article class="card"><small>${p.cat}</small><h3>${p.name}</h3><p>${p.desc}</p><p class="price">${p.price.toFixed(3)} OMR</p><button>Ask on WhatsApp</button></article>`).join('')}
+filter.onchange=render;render();
+</script></body></html>
