@@ -1,25 +1,70 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rawabi Showroom — Rawabi Systems, Muscat</title>
-<meta name="description" content="CCTV, smart home, networking and security showroom in Muscat, Oman.">
-<style>:root{--brand:#0a7a5c;--ink:#14202b}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#f6f9fc}header{background:var(--brand);color:#fff;padding:18px 6%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.hero{padding:64px 6%;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:0 6% 46px}.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.08)}.price{color:var(--brand);font-weight:bold;font-size:20px}button{background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}footer{background:#fff;text-align:center;padding:26px}select{padding:10px;border-radius:8px}</style></head>
-<body><header><strong>Rawabi Systems — Showroom</strong><span>Muscat, Oman</span></header>
-<section class="hero"><h1>Security & Smart Systems, Installed Professionally</h1>
-<p>CCTV, smart home, networking, access control and POS/Odoo solutions.</p>
-<label>Category <select id="filter"><option value="all">All products</option></select></label></section>
-<section class="grid" id="products"></section>
-<footer>Visit our showroom in Muscat, Oman · Site survey · Installation · Maintenance<br>Rawabi Systems</footer>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawabi Showroom — Rawabi Systems, Muscat, Oman</title>
+<meta name="description" content="CCTV, ColorVu, smart home, networking, access control, POS and Odoo solutions in Muscat, Oman. Design, installation, training and support.">
+<meta property="og:title" content="Rawabi Systems Showroom">
+<meta property="og:description" content="Security and smart systems, professionally installed in Oman.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Rawabi Systems","address":{"@type":"PostalAddress","addressLocality":"Muscat","addressCountry":"OM"}}</script>
+<style>
+:root{--brand:#0a7a5c;--brand2:#0b3d5c;--ink:#14202b;--muted:#5b6b7a;--bg:#f6f8f7;--card:#fff;--line:#dfe7e3;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand)}header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;color:var(--brand2)}.logo span{color:var(--brand)}nav a{margin-inline-start:16px;text-decoration:none;color:var(--ink);font-weight:600}
+.hero{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;padding:64px 0}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 14px;max-width:760px}
+.hero p{max-width:680px;font-size:1.1rem;opacity:.94}.btn{display:inline-block;background:#fff;color:var(--brand2);padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border:2px solid #fff;margin-inline-start:8px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:34px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px}.stat b{font-size:1.7rem;display:block}
+section{padding:52px 0}h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 8px;color:var(--brand2)}.sub{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 18px rgba(20,32,43,.05)}
+.card h3{margin:6px 0}.price{font-weight:800;color:var(--brand);font-size:1.15rem}.tag{display:inline-block;background:#e7f4ef;color:var(--brand);padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}input,select,textarea{padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}input[type=search]{flex:1;min-width:200px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}nav a{margin-inline-start:0;margin-inline-end:14px}}
+label{display:block;font-weight:650;margin:12px 0 5px}label input,label select,label textarea{width:100%}.result{background:#e7f4ef;border-radius:12px;padding:16px;margin-top:16px;font-weight:650}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}summary{font-weight:750;cursor:pointer}
+.steps{counter-reset:step}.steps .card:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800}
+footer{background:var(--brand2);color:#dbe9f2;padding:34px 0}.small{font-size:.9rem;color:var(--muted)}:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">Rawabi <span>Systems</span></div><nav aria-label="Main"><a href="#services">Services</a><a href="#products">Products</a><a href="#quote">Quote</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Security &amp; smart systems for homes and businesses in Oman</h1><p>CCTV and ColorVu night vision, smart villas, networking, access control, POS and Odoo — designed, installed, configured and supported by one team in Muscat.</p><a class="btn" href="#quote">Get an instant estimate</a><a class="btn alt" href="#products">Browse products</a>
+<div class="stats"><div class="stat"><b>16+</b>cameras per NVR system</div><div class="stat"><b>24/7</b>remote viewing</div><div class="stat"><b>5%</b>VAT shown clearly</div><div class="stat"><b>1 team</b>design to support</div></div></div></div>
+<section id="services"><div class="wrap"><h2>Services</h2><p class="sub">Complete delivery: site survey, design, cabling, installation, configuration, training and after-sales support.</p><div class="grid" id="servicesGrid"></div></div></section>
+<section id="products" style="background:#fff"><div class="wrap"><h2>Showroom products</h2><p class="sub">Search, filter by category and sort by price. Prices in OMR, before VAT.</p>
+<div class="controls"><input type="search" id="search" placeholder="Search products…" aria-label="Search products"><select id="filter" aria-label="Category"><option value="">All categories</option></select><select id="sort" aria-label="Sort"><option value="name">Sort: name</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<p class="small" id="count" role="status"></p><div class="grid" id="grid"></div></div></section>
+<section id="quote"><div class="wrap"><h2>CCTV quote calculator</h2><p class="sub">A transparent starting estimate. Final price follows a free site survey.</p><div class="two">
+<form class="card" id="quoteForm"><label>Cameras <input type="number" id="cams" min="1" max="64" value="8" required></label><label>Camera type <select id="camType"><option value="18.5">ColorVu 4MP — 18.500 OMR</option><option value="28">ColorVu 8MP 4K — 28.000 OMR</option><option value="12">Standard IR 2MP — 12.000 OMR</option></select></label><label>Cable length (metres) <input type="number" id="cable" min="0" value="160"></label><label>Hard disk <select id="hdd"><option value="35">2 TB</option><option value="55" selected>4 TB</option><option value="95">8 TB</option></select></label><label><input type="checkbox" id="remote" checked style="width:auto"> Remote viewing setup</label><button class="btn" style="background:var(--brand);color:#fff" type="submit">Calculate estimate</button></form>
+<div class="card"><h3>Your estimate</h3><div id="quoteOut" class="result">Fill the form and calculate.</div><p class="small">Includes NVR sizing, PoE, installation labour per camera, configuration and 5% VAT.</p></div></div></div></section>
+<section style="background:#fff"><div class="wrap"><h2>How we work</h2><div class="grid steps"><div class="card"><h3>Survey</h3><p>We visit the site, measure cable runs and agree camera positions.</p></div><div class="card"><h3>Design &amp; quote</h3><p>Itemised quotation with equipment, labour and warranty.</p></div><div class="card"><h3>Install &amp; configure</h3><p>Neat cabling, NVR setup, motion alerts and phone viewing.</p></div><div class="card"><h3>Train &amp; support</h3><p>We train your team and stay available for support.</p></div></div></div></section>
+<section id="faq"><div class="wrap"><h2>Frequently asked questions</h2><details><summary>Can I watch cameras on my phone?</summary><p>Yes. We configure secure remote viewing for Android and iPhone and test it with you.</p></details><details><summary>How many days of recording do I get?</summary><p>It depends on camera count, resolution and disk size; we size the disk to your target retention.</p></details><details><summary>Do you work outside Muscat?</summary><p>Yes, projects are delivered across Oman, including Rustaq and other governorates.</p></details></div></section>
+<section id="contact" style="background:#fff"><div class="wrap"><h2>Request a callback</h2><form class="card" id="contactForm" novalidate><div class="two"><div><label>Your name <input id="cName" required autocomplete="name"></label><label>Phone <input id="cPhone" required inputmode="tel" placeholder="+968 …"></label></div><div><label>Service <select id="cService"><option>CCTV</option><option>Smart home</option><option>Networking</option><option>Access control</option><option>POS / Odoo</option></select></label><label>Message <textarea id="cMsg" rows="3"></textarea></label></div></div><button class="btn" style="background:var(--brand);color:#fff" type="submit">Prepare request</button><p id="contactOut" role="status"></p></form></div></section>
+</main>
+<footer><div class="wrap"><strong>Rawabi Systems</strong> — Showroom, Muscat, Oman.<br><span>Projects by Alhussein Eldaw · <a href="https://github.com/alhusseineldaw" style="color:#fff">github.com/alhusseineldaw</a></span></div></footer>
 <script>
-const PRODUCTS=[
-{name:'ColorVu Camera 4MP',cat:'CCTV',price:18.5,desc:'Full-color night vision camera.'},
-{name:'NVR 16 Channel',cat:'CCTV',price:65,desc:'16-channel recorder with PoE.'},
-{name:'Smart Villa Package',cat:'Smart Home',price:450,desc:'Lighting, AC, curtains and scenes.'},
-{name:'Video Intercom',cat:'Access Control',price:55,desc:'Door station with mobile answering.'},
-{name:'Wi-Fi 6 Access Point',cat:'Networking',price:32,desc:'Fast whole-home/business Wi-Fi.'},
-{name:'POS + Odoo Setup',cat:'POS/Odoo',price:199,desc:'Cashier, inventory and accounting.'}];
-const filter=document.getElementById('filter'),grid=document.getElementById('products');
-[...new Set(PRODUCTS.map(p=>p.cat))].forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;filter.appendChild(o)});
-function render(){const f=filter.value;grid.innerHTML=PRODUCTS.filter(p=>f==='all'||p.cat===f).map(p=>`<article class="card"><small>${p.cat}</small><h3>${p.name}</h3><p>${p.desc}</p><p class="price">${p.price.toFixed(3)} OMR</p><button>Ask on WhatsApp</button></article>`).join('')}
-filter.onchange=render;render();
-</script></body></html>
+const SERVICES=[['CCTV & ColorVu','Full-colour night vision, NVR recording, motion alerts and phone viewing.'],['Smart Home','Lighting, AC, curtains, gate and scenes for villas and apartments.'],['Networking','Structured cabling, Wi-Fi 6, switching and secure remote access.'],['Access Control','Video intercoms, fingerprint and card entry, gate automation.'],['POS & Odoo','Point of sale, inventory, accounting and custom Odoo workflows.'],['Maintenance','Health checks, disk replacement, firmware and support contracts.']];
+const PRODUCTS=[{name:'ColorVu Camera 4MP',cat:'CCTV',price:18.5,desc:'Full-colour night vision, built-in mic.'},{name:'ColorVu Camera 8MP 4K',cat:'CCTV',price:28,desc:'4K detail for entrances and plates.'},{name:'NVR 16 Channel',cat:'CCTV',price:65,desc:'16 PoE channels, H.265+, remote view.'},{name:'NVR 8 Channel',cat:'CCTV',price:42,desc:'Compact recorder for homes and shops.'},{name:'Smart Villa Package',cat:'Smart Home',price:450,desc:'Lighting, AC, curtains and gate scenes.'},{name:'Smart Switch 3-Gang',cat:'Smart Home',price:14.9,desc:'App and voice control, no neutral needed.'},{name:'Video Intercom',cat:'Access Control',price:55,desc:'See and talk to visitors from your phone.'},{name:'Fingerprint Door Lock',cat:'Access Control',price:39,desc:'Fingerprint, PIN, card and app unlock.'},{name:'Wi-Fi 6 Access Point',cat:'Networking',price:32,desc:'Fast roaming for villas and offices.'},{name:'PoE Switch 16-Port',cat:'Networking',price:48,desc:'Power cameras and access points over Cat6.'},{name:'POS + Odoo Setup',cat:'POS/Odoo',price:180,desc:'Terminal, printer, barcode and Odoo POS.'},{name:'Barcode Scanner',cat:'POS/Odoo',price:16,desc:'2D wireless scanner for retail counters.'}];
+const money=n=>n.toFixed(3)+' OMR';
+document.getElementById('servicesGrid').innerHTML=SERVICES.map(s=>'<article class="card"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('');
+const filter=document.getElementById('filter'),search=document.getElementById('search'),sort=document.getElementById('sort'),grid=document.getElementById('grid');
+[...new Set(PRODUCTS.map(p=>p.cat))].forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;filter.appendChild(o)});
+function render(){let list=PRODUCTS.filter(p=>(!filter.value||p.cat===filter.value)&&(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(search.value.toLowerCase()));
+if(sort.value==='low')list.sort((a,b)=>a.price-b.price);else if(sort.value==='high')list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>a.name.localeCompare(b.name));
+grid.innerHTML=list.map(p=>'<article class="card"><span class="tag">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><p class="price">'+money(p.price)+'</p></article>').join('')||'<p>No products match your search.</p>';
+document.getElementById('count').textContent=list.length+' product(s) shown';}
+[filter,search,sort].forEach(el=>el.addEventListener('input',render));render();
+document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();const cams=+document.getElementById('cams').value,cam=+document.getElementById('camType').value,cable=+document.getElementById('cable').value,hdd=+document.getElementById('hdd').value;
+const nvr=cams<=8?42:cams<=16?65:120,poe=cams<=8?28:48,labour=cams*8,remote=document.getElementById('remote').checked?15:0;
+const sub=cams*cam+nvr+poe+hdd+cable*0.25+labour+remote,vat=sub*0.05;
+document.getElementById('quoteOut').innerHTML='Cameras: '+money(cams*cam)+'<br>NVR + PoE + disk: '+money(nvr+poe+hdd)+'<br>Cable + installation: '+money(cable*0.25+labour)+'<br>Remote setup: '+money(remote)+'<hr>Subtotal '+money(sub)+' · VAT 5% '+money(vat)+'<br><strong>Total estimate: '+money(sub+vat)+'</strong>';});
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('cName').value.trim(),p=document.getElementById('cPhone').value.trim();
+document.getElementById('contactOut').textContent=(!n||p.replace(/\D/g,'').length<8)?'Please enter your name and a valid phone number.':'Thank you '+n+'. Your '+document.getElementById('cService').value+' request is ready — Rawabi Systems will call '+p+'.';});
+</script>
+</body>
+</html>
