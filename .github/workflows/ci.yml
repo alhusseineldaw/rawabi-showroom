@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML structure
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          html = Path('index.html').read_text(encoding='utf-8')
+          HTMLParser().feed(html)
+          for needle in ('<!DOCTYPE html>', '<title>', '</html>', '<script>'):
+              assert needle in html, needle
+          assert len(html) > 3000, len(html)
+          print('HTML OK:', len(html), 'bytes')
+          PY
